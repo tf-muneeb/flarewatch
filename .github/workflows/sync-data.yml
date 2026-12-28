@@ -1,0 +1,44 @@
+name: Daily data sync
+
+# Copies the latest flare data from the team repo, which runs the full pipeline.
+# To run the pipeline here instead, add the FIRMS_MAP_KEY secret, put the
+# schedule back in nightly.yml and delete this file.
+
+on:
+  schedule:
+    - cron: "37 12 * * *"   # 17:37 PKT, after the team repo's usual update
+    - cron: "37 22 * * *"   # 03:37 PKT, catches late updates
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Copy data from the team repo
+        run: |
+          git fetch --depth 1 https://github.com/huzaifashahid9/flarewatch main
+          git checkout FETCH_HEAD -- web/public/data data/archive data/reference
+      - name: Check the data files
+        run: |
+          python3 - <<'PY'
+          import json
+          for name in ("meta.json", "sites.geojson", "timeline.json"):
+              with open(f"web/public/data/{name}", encoding="utf-8") as f:
+                  json.load(f)
+          PY
+      - name: Commit updated data
+        run: |
+          git config user.name "tf-muneeb"
+          git config user.email "muneebmustafa321@gmail.com"
+          git diff --cached --quiet && { echo "No new data"; exit 0; }
+          git commit -m "Daily flare data sync"
+          git push

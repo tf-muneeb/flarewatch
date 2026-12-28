@@ -1,8 +1,10 @@
 name: Nightly flare update
 
 on:
-  schedule:
-    - cron: "17 2 * * *"   # 07:17 PKT, after the NOAA-20/21 night passes
+  # Manual only here: sync-data.yml brings in the daily data. To run the pipeline
+  # on a schedule, add the FIRMS_MAP_KEY secret and restore:
+  # schedule:
+  #   - cron: "17 2 * * *"   # 07:17 PKT, after the NOAA-20/21 night passes
   workflow_dispatch:
     inputs:
       days:
