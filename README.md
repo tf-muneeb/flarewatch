@@ -2,6 +2,14 @@
 
 Independent satellite audit of gas flaring in Pakistan, built for the LUMS x OGDCL Cleantech Hackathon 2026 by team Hexabytes.
 
+**Live site:** https://flarewatch-chi.vercel.app/
+
+<p align="center">
+  <img src="docs/screenshots/overview.webp" alt="Overview of gas flaring in Pakistan" width="270">
+  <img src="docs/screenshots/map.webp" alt="Live flare map" width="270">
+  <img src="docs/screenshots/flares.webp" alt="Table of known flares" width="270">
+</p>
+
 ## How it works
 
 1. A nightly GitHub Actions job (`.github/workflows/nightly.yml`) pulls last night's VIIRS hotspots from NASA FIRMS (NOAA-20 and NOAA-21).
